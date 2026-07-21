@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -oiE '#[0-9a-f]{6}|#[0-9a-f]{3}\\\\b|rgba?\\\\\\([0-9., ]+\\\\\\)' src/styles/global.css)"
+    ]
+  }
+}
