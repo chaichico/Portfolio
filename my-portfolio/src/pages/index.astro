@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import ScrollInit from "../components/ScrollInit";
 import HeroTitle from "../components/HeroTitle";
+import PinchReveal from "../components/PinchReveal";
 import SceneInterlude from "../components/SceneInterlude";
 import { RiseIn, SlideIn, ScaleIn, LineReveal } from "../components/Reveal";
 import ImageReveal from "../components/ImageReveal";
@@ -48,13 +49,26 @@ import {
     titleItalic="Name"
     ghost="PORTFOLIO"
     role="Your Role / Your Focus / What You Do"
-    runwayVH={320}
+    runwayVH={200}
     showHint={true}
     corner="PORTFOLIO — 2026"
-    portalEyebrow="CHAPTER 01"
-    portalLabel="portfolio"
   />
   </div>
+
+  <!-- HERO -> INTRO transition (pinch / rotate / collapse) -->
+  <PinchReveal
+    client:load
+    ghost="PORTFOLIO"
+    leftLabel="Meaning:"
+    leftTag="01"
+    leftWord="Your"
+    leftCaption="A short line about who you are and the kind of work you care about. Replace with your own."
+    rightLabel="Creative"
+    rightTag="Studio"
+    rightWord="Name"
+    rightCaption="A second short line about your approach, craft, or point of view. Replace with your own."
+    runwayVH={340}
+  />
 
   <!-- ABOUT -->
   <PyramidFlip client:load />
@@ -216,6 +230,7 @@ import {
 
     const sectionMap = [
       { id: "hero", label: "Intro" },
+      { id: "intro", label: "About" },
       { id: "about", label: "About" },
       { id: "role-slide", label: "About" },
       { id: "interlude-1", label: "Focus" },

@@ -4745,3 +4745,150 @@ footer.foot {
         letter-spacing: 0.22em;
     }
 }
+
+/* ════════════════════════════════════════════════
+   PINCH REVEAL — signature hero -> intro transition
+   ════════════════════════════════════════════════ */
+.pinch {
+    position: relative;
+    z-index: 2;
+}
+
+.pinch-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--paper);
+    contain: layout paint;
+}
+
+/* light editorial panel revealed behind the dark bar */
+.pinch-bg {
+    --pinch-reveal: 1;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 clamp(28px, 6vw, 130px);
+    pointer-events: none;
+}
+
+.pinch-col {
+    max-width: 460px;
+    opacity: var(--pinch-reveal);
+    will-change: transform, opacity;
+}
+.pinch-col--l {
+    justify-self: start;
+    transform: translateX(calc((1 - var(--pinch-reveal)) * -24px));
+}
+.pinch-col--r {
+    justify-self: end;
+    transform: translateX(calc((1 - var(--pinch-reveal)) * 24px));
+}
+
+.pinch-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+}
+.pinch-meta::before {
+    content: "";
+    align-self: center;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--lime);
+    box-shadow: 0 0 0 3px rgba(215, 255, 62, 0.22);
+    order: -1;
+    margin-right: 10px;
+    flex: none;
+}
+
+.pinch-word {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(58px, 9vw, 150px);
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0.1em 0 0.16em;
+}
+
+.pinch-caption {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    max-width: 40ch;
+    margin: 0;
+}
+
+/* the dark bar that pinches, rotates and collapses */
+.pinch-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    transform-origin: center center;
+    overflow: hidden;
+    will-change: clip-path, transform, opacity;
+}
+
+.pinch-panel-word {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: clamp(130px, 28vw, 460px);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(241, 241, 236, 0.55);
+    opacity: 0.09;
+    user-select: none;
+}
+
+.pinch-panel-leak {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    width: 60vw;
+    height: 60vh;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        closest-side,
+        rgba(215, 255, 62, 0.28),
+        rgba(215, 255, 62, 0.08) 50%,
+        transparent 78%
+    );
+    pointer-events: none;
+}
+
+@media (max-width: 720px) {
+    .pinch-bg {
+        padding: 0 20px;
+    }
+    .pinch-col {
+        max-width: 44vw;
+    }
+    .pinch-word {
+        font-size: clamp(34px, 12vw, 58px);
+    }
+    .pinch-caption {
+        font-size: 9.5px;
+        line-height: 1.6;
+    }
+}
