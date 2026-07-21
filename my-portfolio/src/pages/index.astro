@@ -5,11 +5,11 @@ import HeroTitle from "../components/HeroTitle";
 import PinchReveal from "../components/PinchReveal";
 import SceneInterlude from "../components/SceneInterlude";
 import { RiseIn, SlideIn, ScaleIn, LineReveal } from "../components/Reveal";
-import ImageReveal from "../components/ImageReveal";
-import PyramidFlip from "../components/PyramidFlip";
-import RoleSlide from "../components/RoleSlide";
+import FlapBoard from "../components/FlapBoard";
+import KineticStatement from "../components/KineticStatement";
+import FocusGallery from "../components/FocusGallery";
 import BookShelf from "../components/BookShelf";
-import CaseDeck from "../components/CaseDeck";
+import ProjectIndex from "../components/ProjectIndex";
 import {
   booksRead,
   caseIntro,
@@ -70,9 +70,29 @@ import {
     runwayVH={340}
   />
 
-  <!-- ABOUT -->
-  <PyramidFlip client:load />
-  <RoleSlide client:load />
+  <!-- ABOUT · split-flap board -->
+  <FlapBoard
+    client:load
+    kicker="01 — Who"
+    lines={[
+      { text: "YOUR NAME", size: "lg" },
+      { text: "DESIGNER / DEV", size: "md" },
+    ]}
+    status="Based anywhere · working everywhere"
+    runwayVH={300}
+  />
+
+  <!-- APPROACH · kinetic statement -->
+  <KineticStatement
+    client:load
+    eyebrow="Approach — now"
+    lines={[
+      [{ text: "I turn" }, { text: "ideas", mark: true }],
+      [{ text: "into" }, { text: "work", mark: true }, { text: "that" }],
+      [{ text: "earns its" }, { text: "place.", mark: true }],
+    ]}
+    runwayVH={300}
+  />
 
   <!-- INTERLUDE 1 -->
   <div id="interlude-1">
@@ -87,38 +107,15 @@ import {
   />
   </div>
 
-  <section id="focus" class="focus-loop">
-    <div class="focus-loop-intro wrap" data-focus-intro>
-      <div class="focus-loop-copy">
-        <div class="eyebrow" data-focus-intro-item>02 — Focus</div>
-        <h2 class="focus-loop-title">
-          <span class="focus-loop-title-row">
-            <span data-focus-intro-line>What I'm</span>
-          </span>
-          <span class="focus-loop-title-row focus-loop-title-row--accent">
-            <em data-focus-intro-line>working on now.</em>
-          </span>
-        </h2>
-        <p class="focus-loop-caption" data-focus-intro-item>
-          A sentence or two about your current focus — the areas you're
-          exploring and the kind of work you want more of.
-        </p>
-      </div>
-    </div>
+  <!-- FOCUS · pinned horizontal gallery -->
+  <FocusGallery
+    client:load
+    eyebrow="02 — Focus"
+    title="What I'm working on now."
+    items={focusItems}
+  />
 
-    {focusItems.map((item, i) => (
-      <ImageReveal
-        client:load
-        index={i + 1}
-        total={focusItems.length}
-        name={item.name}
-        src={item.src}
-        alt={item.alt}
-      />
-    ))}
-
-    <BookShelf client:load books={booksRead} />
-  </section>
+  <BookShelf client:load books={booksRead} />
 
   <!-- INTERLUDE 2 -->
   <div id="interlude-2">
@@ -182,7 +179,7 @@ import {
       </RiseIn>
     </div>
 
-    <CaseDeck client:load studies={caseStudies} />
+    <ProjectIndex client:load studies={caseStudies} />
   </section>
 
   <!-- CONTACT (full-black band) -->

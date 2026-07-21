@@ -23,21 +23,20 @@ test("homepage renders core sections", async ({ page }) => {
   ).toHaveAttribute("href", "mailto:you@example.com");
 });
 
-const scrollToDeckProgress = async (page: Page, progress: number) => {
-  await page.evaluate(async (p) => {
-    const deck = document.querySelector<HTMLElement>(".case-deck");
-    if (!deck) return;
-    const top = deck.getBoundingClientRect().top + window.scrollY;
-    const y = top + (deck.offsetHeight - window.innerHeight) * p;
-    // Repeat across frames so smooth-scroll libs can't drift the position
+const scrollToSection = async (page: Page, selector: string, progress: number) => {
+  await page.evaluate(async ({ selector, p }) => {
+    const el = document.querySelector<HTMLElement>(selector);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const y = top + Math.max(0, el.offsetHeight - window.innerHeight) * p;
     for (let i = 0; i < 12; i++) {
       window.scrollTo(0, y);
       await new Promise((r) => requestAnimationFrame(r));
     }
-  }, progress);
+  }, { selector, p: progress });
 };
 
-test("projects deck reveals both case studies on scroll", async ({ page }) => {
+test("projects index lists both projects and shows a case panel", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("link", { name: "Projects" })).toHaveAttribute(
@@ -45,25 +44,16 @@ test("projects deck reveals both case studies on scroll", async ({ page }) => {
     "#cases"
   );
 
-  await scrollToDeckProgress(page, 0.25);
-  await expect(page.getByRole("heading", { name: "Project One" })).toBeVisible();
-
-  await scrollToDeckProgress(page, 0.8);
-  await expect(
-    page.getByRole("heading", { name: "Project Two" })
-  ).toBeVisible();
-
-  // Project Two uses the architecture wireframe
-  const architecture = page.locator(".wire-arch");
-  await expect(architecture.getByText("api", { exact: true })).toBeVisible();
-  await expect(architecture.getByText("worker", { exact: true })).toBeVisible();
+  await scrollToSection(page, ".pj", 0.2);
+  await expect(page.locator(".pj-row-title", { hasText: "Project One" })).toBeVisible();
+  await expect(page.locator(".pj-row-title", { hasText: "Project Two" })).toBeVisible();
+  await expect(page.locator(".pj-panel-title").first()).toBeVisible();
 });
 
-test("mobile project card keeps its summary visible", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("focus gallery pins and shows its frames", async ({ page }) => {
   await page.goto("/");
 
-  await scrollToDeckProgress(page, 0.25);
-  await expect(page.locator(".cd-panel").first().locator(".cf-mobile-summary"))
-    .toHaveText("One-line summary of the project for small screens.");
+  await scrollToSection(page, ".fg", 0.3);
+  await expect(page.locator(".fg-card").first()).toBeVisible();
+  await expect(page.locator(".fg-card .fg-name").first()).toHaveText("Discovery");
 });
