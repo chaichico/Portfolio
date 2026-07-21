@@ -57,14 +57,6 @@ export default function PinchReveal({
     const bg = bgRef.current;
     if (!section || !panel) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      // Show the destination panel immediately; no long scrub runway.
-      section.style.height = "100vh";
-      panel.style.display = "none";
-      return;
-    }
-
     const MAX_INSET = 46.5; // % pinched off each side -> ~7% centre bar
     const MAX_DEG = 30;
 
