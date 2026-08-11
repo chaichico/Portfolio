@@ -19,14 +19,13 @@ export interface FocusItem {
   alt: string;
 }
 
-export interface BookNote {
-  title: string;
-  shortTitle: string;
-  subtitle: string;
-  tag: string;
+export interface ToolItem {
+  /** Tool / tech name — the big editorial row label. */
+  name: string;
+  /** Short right-aligned bucket: Design / Build / Motion / Systems / 3D … */
+  category: string;
+  /** One line revealed on hover — what you actually use it for. */
   note: string;
-  palette: "ink" | "leak" | "cream" | "soft" | "rose";
-  spineWidth: "sm" | "md" | "lg";
 }
 
 export interface WorkItem {
@@ -98,61 +97,16 @@ export const focusItems: FocusItem[] = [
   { name: "Delivery", src: "/assets/flowerandbird.png", alt: "Placeholder image — replace with your own" },
 ];
 
-export const booksRead: BookNote[] = [
-  {
-    title: "Reference One — replace with a book, tool, or influence",
-    shortTitle: "Reference One",
-    subtitle: "A short line about why it matters to you",
-    tag: "category · note",
-    note: "Replace this with a sentence on what you took from this reference and how it shows up in your work.",
-    palette: "leak",
-    spineWidth: "md",
-  },
-  {
-    title: "Reference Two — a formative book or resource",
-    shortTitle: "Reference Two",
-    subtitle: "One-line description goes here",
-    tag: "category · note",
-    note: "A couple of sentences describing this reference in your own voice. Keep it specific and personal.",
-    palette: "cream",
-    spineWidth: "lg",
-  },
-  {
-    title: "Reference Three — something you return to",
-    shortTitle: "Reference Three",
-    subtitle: "Subtitle placeholder",
-    tag: "category · note",
-    note: "Explain the idea you keep coming back to and where it changed how you work.",
-    palette: "soft",
-    spineWidth: "sm",
-  },
-  {
-    title: "Reference Four — currently exploring",
-    shortTitle: "Reference Four",
-    subtitle: "In progress",
-    tag: "category · in progress",
-    note: "Something you're learning right now. It's fine to note that it's unfinished.",
-    palette: "rose",
-    spineWidth: "md",
-  },
-  {
-    title: "Reference Five — a methodology or framework",
-    shortTitle: "Reference Five",
-    subtitle: "How you approach the work",
-    tag: "method · process",
-    note: "Describe a process or framework that shapes how you plan, build, and ship.",
-    palette: "leak",
-    spineWidth: "lg",
-  },
-  {
-    title: "Reference Six — a field manual or favourite",
-    shortTitle: "Reference Six",
-    subtitle: "The practical one",
-    tag: "reference · field manual",
-    note: "The hands-on resource you actually keep open while working.",
-    palette: "ink",
-    spineWidth: "lg",
-  },
+// TOOLKIT — the tools & tech you reach for, as a big editorial index.
+// Swap these for your own stack; keep the notes short (they reveal on hover).
+export const toolkit: ToolItem[] = [
+  { name: "Figma", category: "Design", note: "Interface design & component systems" },
+  { name: "React", category: "Build", note: "Component-driven, interactive front-ends" },
+  { name: "TypeScript", category: "Systems", note: "Type-safe, maintainable codebases" },
+  { name: "GSAP", category: "Motion", note: "Scroll-driven & timeline animation" },
+  { name: "Astro", category: "Build", note: "Fast, content-first websites" },
+  { name: "Blender", category: "3D", note: "Modelling & product renders" },
+  { name: "After Effects", category: "Motion", note: "Motion graphics & final polish" },
 ];
 
 export const workLines = ["Experience across", "<em>building real things.</em>"];

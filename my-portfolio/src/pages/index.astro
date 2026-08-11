@@ -8,10 +8,11 @@ import { RiseIn, SlideIn, ScaleIn, LineReveal } from "../components/Reveal";
 import FlapBoard from "../components/FlapBoard";
 import KineticStatement from "../components/KineticStatement";
 import FocusGallery from "../components/FocusGallery";
-import BookShelf from "../components/BookShelf";
+import SectionSweep from "../components/SectionSweep";
+import Toolkit from "../components/Toolkit";
 import ProjectIndex from "../components/ProjectIndex";
 import {
-  booksRead,
+  toolkit,
   caseIntro,
   caseLines,
   caseStudies,
@@ -27,18 +28,20 @@ import {
 <Base>
   <ScrollInit client:load />
 
-  <nav class="nav glass-liquid" aria-label="Primary">
-    <div class="brand">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#hero" aria-label="Back to top">
       <span class="dot" aria-hidden="true"></span>
       <span class="brand-name">Your Name</span>
       <span class="role-mini">/ your field</span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        {navLinks.map((link) => (
+          <a href={link.href} data-nav-link={link.label}>{link.label}</a>
+        ))}
+      </div>
+      <a class="nav-cta" href="#contact" data-nav-link="Contact">Contact</a>
     </div>
-    <div class="nav-links">
-      {navLinks.map((link) => (
-        <a href={link.href} data-nav-link={link.label}>{link.label}</a>
-      ))}
-    </div>
-    <a class="nav-cta" href="#contact" data-nav-link="Contact">Contact</a>
   </nav>
 
   <!-- HERO (video-free animated scene) -->
@@ -115,7 +118,16 @@ import {
     items={focusItems}
   />
 
-  <BookShelf client:load books={booksRead} />
+  <!-- FOCUS -> TOOLKIT · lime sweep hand-off -->
+  <SectionSweep client:load word="Toolkit" label="What I build with" runwayVH={180} />
+
+  <Toolkit
+    client:load
+    eyebrow="02 — Toolkit"
+    title="The tools I"
+    titleItalic="reach for."
+    tools={toolkit}
+  />
 
   <!-- INTERLUDE 2 -->
   <div id="interlude-2">
@@ -218,8 +230,41 @@ import {
   <script>
     import { gsap } from "gsap";
     import { ScrollTrigger } from "gsap/ScrollTrigger";
+    import { getLenis } from "../lib/scroll";
 
     gsap.registerPlugin(ScrollTrigger);
+
+    // ── Smooth-scroll nav: intercept in-page anchors so Lenis drives the
+    // scroll (native jumps fight Lenis) and offset for the fixed nav bar. ──
+    const NAV_OFFSET = -74;
+    const anchorLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="#"]')
+    );
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    anchorLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const hash = link.getAttribute("href");
+        if (!hash || hash === "#") return;
+        const target = document.querySelector<HTMLElement>(hash);
+        if (!target) return;
+        event.preventDefault();
+
+        const lenis = getLenis();
+        if (lenis) {
+          lenis.scrollTo(target, { offset: NAV_OFFSET, duration: 1.1 });
+        } else {
+          const top =
+            target.getBoundingClientRect().top + window.scrollY + NAV_OFFSET;
+          window.scrollTo({
+            top,
+            behavior: prefersReduced ? "auto" : "smooth",
+          });
+        }
+      });
+    });
 
     const navLinks = Array.from(
       document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")
