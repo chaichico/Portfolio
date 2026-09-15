@@ -19,6 +19,7 @@ export interface FocusItem {
   alt: string;
 }
 
+
 export interface ToolItem {
   /** Tool / tech name — the big editorial row label. */
   name: string;
@@ -100,33 +101,27 @@ export const focusItems: FocusItem[] = [
 // TOOLKIT — the tools & tech you reach for, as a big editorial index.
 // Swap these for your own stack; keep the notes short (they reveal on hover).
 export const toolkit: ToolItem[] = [
-  { name: "Figma", category: "Design", note: "Interface design & component systems" },
-  { name: "React", category: "Build", note: "Component-driven, interactive front-ends" },
-  { name: "TypeScript", category: "Systems", note: "Type-safe, maintainable codebases" },
-  { name: "GSAP", category: "Motion", note: "Scroll-driven & timeline animation" },
-  { name: "Astro", category: "Build", note: "Fast, content-first websites" },
-  { name: "Blender", category: "3D", note: "Modelling & product renders" },
-  { name: "After Effects", category: "Motion", note: "Motion graphics & final polish" },
+  { name: ".NET", category: "Backend", note: "Backend services and web APIs" },
+  { name: "Elysia.js", category: "Backend", note: "Fast TypeScript services with Bun" },
+  { name: "Vue", category: "Frontend", note: "Reactive interfaces and application UI" },
+  { name: "React", category: "Frontend", note: "Component-driven application interfaces" },
+  { name: "Next.js", category: "Frontend", note: "Full-stack React applications" },
+  { name: "PostgreSQL", category: "Data", note: "Relational data and application queries" },
+  { name: "MongoDB", category: "Data", note: "Document-based application data" },
+  { name: "Docker", category: "Platform", note: "Consistent development and deployment environments" },
+  { name: "GitHub / GitLab Actions", category: "DevOps", note: "Automated testing and delivery workflows" },
 ];
 
-export const workLines = ["Experience across", "<em>building real things.</em>"];
+export const workLines = ["Full-stack work", "<em>from idea to release.</em>"];
 
 export const workItems: WorkItem[] = [
   {
     number: "001",
-    title: "Your Most Recent Role",
-    titleItalic: "Company / Studio",
+    title: "Full-stack Web Application Developer",
+    titleItalic: "Intern",
     description:
-      "One or two sentences describing what you did here — the scope, the tools, and the impact. Keep it concrete and results-oriented.",
-    meta: "2026 · Company",
-  },
-  {
-    number: "002",
-    title: "An Earlier Role or Project",
-    titleItalic: "Company / Client",
-    description:
-      "Describe another piece of experience: what you built, who it was for, and what you learned or shipped.",
-    meta: "2025 · Company",
+      "Built and supported web applications across the frontend, backend, data, and deployment layers during a one-year internship at the Information Technology Service Center, Chiang Mai University.",
+    meta: "1 year · Chiang Mai University",
   },
 ];
 
